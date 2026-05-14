@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amresh Kumar — Open Source Contributions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #181818;
+  --line: #222222;
+  --line2: #2e2e2e;
+  --text: #e8e4dc;
+  --muted: #666;
+  --dim: #3a3a3a;
+  --green: #4ade80;
+  --green2: #16a34a;
+  --green-glow: rgba(74,222,128,0.12);
+  --amber: #fbbf24;
+  --blue: #60a5fa;
+  --coral: #fb7185;
+  --teal: #2dd4bf;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Syne', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+::selection{background:var(--green);color:#000}
+
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── noise overlay ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:999;
+  opacity:.4;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--dim)}
+
+/* ── nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--green); }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--green); }
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}
+  50%{opacity:.6;box-shadow:0 0 0 4px rgba(74,222,128,0)}
+}
+
+/* ── hero ── */
+.hero {
+  padding: 140px 48px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp .6s .1s forwards;
+}
+
+.hero-name {
+  font-family: var(--sans);
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeUp .6s .2s forwards;
+}
+
+.hero-name .accent { color: var(--green); }
+
+.hero-role {
+  font-family: var(--sans);
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp .6s .3s forwards;
+}
+
+.hero-desc {
+  font-size: 13px;
+  color: #555;
+  max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp .6s .4s forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp .6s .5s forwards;
+}
+
+.btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #000;
+  border: 1px solid var(--green);
+  font-weight: 600;
+}
+.btn-primary:hover { background: #22c55e; transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line2);
+}
+.btn-ghost:hover { border-color: var(--dim); color: var(--text); }
+
+/* hero stats */
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp .6s .6s forwards;
+}
+
+.stat-box {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-align: right;
+  min-width: 120px;
+}
+
+.stat-num {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-num span { color: var(--green); }
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: .06em; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px) }
+  to   { opacity:1; transform:translateY(0) }
+}
+
+/* ── divider ── */
+.section-div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 48px;
+  max-width: 1200px;
+  margin: 0 auto 48px;
+}
+.section-div .line { flex:1; height:1px; background:var(--line); }
+.section-div .label {
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+/* ── github grid ── */
+.heatmap-section {
+  padding: 0 48px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.heatmap-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.heatmap-sub { font-size: 11px; color: var(--muted); }
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(52, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--bg3);
+  transition: transform .1s;
+  cursor: default;
+  position: relative;
+}
+.heatmap-cell:hover { transform: scale(1.4); z-index: 10; }
+.h1 { background: #14532d; }
+.h2 { background: #166534; }
+.h3 { background: #16a34a; }
+.h4 { background: #22c55e; }
+.h5 { background: #4ade80; }
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+.heatmap-legend span { font-size: 10px; color: var(--muted); }
+.legend-cell { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ── timeline ── */
+.timeline-section {
+  padding: 0 48px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timeline-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: .06em;
+  transition: all .15s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--green-glow);
+  border-color: var(--green2);
+  color: var(--green);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--green2), var(--line) 80%, transparent);
+}
+
+.tl-year-marker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  margin-left: -32px;
+}
+
+.tl-year {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0 8px 0 0;
+}
+
+.tl-year-line { flex:1; height:1px; background: var(--line); }
+
+.tl-item {
+  position: relative;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity .4s, transform .4s;
+}
+
+.tl-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tl-dot {
+  position: absolute;
+  left: -36px;
+  top: 18px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--green);
+  background: var(--bg);
+  transition: all .2s;
+}
+
+.tl-item:hover .tl-dot {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+.tl-card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.tl-card:hover {
+  border-color: var(--line2);
+  background: var(--bg3);
+}
+
+.tl-card.expanded {
+  border-color: var(--green2);
+  background: var(--bg3);
+}
+
+.tl-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tl-org-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.org-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.badge-green  { background:rgba(74,222,128,.1);  color:var(--green);  border:1px solid rgba(74,222,128,.2); }
+.badge-blue   { background:rgba(96,165,250,.1);  color:var(--blue);   border:1px solid rgba(96,165,250,.2); }
+.badge-amber  { background:rgba(251,191,36,.1);  color:var(--amber);  border:1px solid rgba(251,191,36,.2); }
+.badge-coral  { background:rgba(251,113,133,.1); color:var(--coral);  border:1px solid rgba(251,113,133,.2); }
+.badge-teal   { background:rgba(45,212,191,.1);  color:var(--teal);   border:1px solid rgba(45,212,191,.2); }
+
+.pr-type {
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-title {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.tl-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.tl-meta-item { display: flex; align-items: center; gap: 5px; }
+
+.tl-impact {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.impact-num {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.impact-lbl { font-size: 10px; color: var(--muted); letter-spacing:.05em; }
+
+.tl-expand {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: none;
+}
+
+.tl-card.expanded .tl-expand { display: block; }
+
+.tl-story {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.tl-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tech-tag {
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--bg);
+  border: 1px solid var(--line2);
+  color: var(--dim);
+  letter-spacing:.04em;
+}
+
+.tl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--green);
+  text-decoration: none;
+  letter-spacing:.05em;
+  transition: opacity .2s;
+}
+.tl-link:hover { opacity: .7; }
+
+/* ── skills section ── */
+.skills-section {
+  padding: 0 48px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.skill-card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  transition: border-color .2s;
+}
+.skill-card:hover { border-color: var(--line2); }
+
+.skill-name {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-bar-track {
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--green);
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+.skill-detail {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing:.04em;
+}
+
+/* ── contact ── */
+.contact-section {
+  padding: 0 48px 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+}
+
+.contact-title {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
+}
+.contact-title span { color: var(--green); }
+
+.contact-sub { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 420px; }
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing:.04em;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.contact-link:hover { border-color: var(--green2); color: var(--green); background: var(--green-glow); }
+
+.contact-link svg { width:14px; height:14px; flex-shrink:0; }
+
+/* ── footer ── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+footer p { font-size: 11px; color: var(--muted); letter-spacing:.06em; }
+footer .version { color: var(--green); }
+
+/* cursor blink */
+.cursor {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: var(--green);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* responsive */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .hero{padding:120px 20px 60px;grid-template-columns:1fr;gap:32px}
+  .hero-stats{flex-direction:row;justify-content:space-between}
+  .section-div,.heatmap-section,.timeline-section,.skills-section,.contact-section{padding-left:20px;padding-right:20px}
+  .contact-card{grid-template-columns:1fr;padding:28px}
+  footer{padding:16px 20px;flex-direction:column;gap:8px;text-align:center}
+  .nav-links{display:none}
+  .heatmap-grid{grid-template-columns:repeat(26,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>./</span>amresh.dev</a>
+  <div class="nav-links">
+    <a href="#contributions">contributions</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    <span>open to internships</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">// open source developer · system/IT</p>
+    <h1 class="hero-name">Amresh<br>Kumar<span class="accent">.</span></h1>
+    <p class="hero-role">OSS Contributor & Systems Enthusiast</p>
+    <p class="hero-desc">I build in public. Every line of code I've shipped to real projects is documented right here — bugs squashed, features shipped, lessons learned. No fluff, just commits.<span class="cursor"></span></p>
+    <div class="hero-cta">
+      <a href="#contributions" class="btn btn-primary">↓ view contributions</a>
+      <a href="https://github.com/" target="_blank" class="btn btn-ghost">github profile →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-num">12<span>+</span></div>
+      <div class="stat-lbl">merged PRs</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-lbl">orgs</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">340<span>+</span></div>
+      <div class="stat-lbl">commits</div>
+    </div>
+  </div>
+</section>
+
+<!-- HEATMAP -->
+<div class="section-div"><div class="line"></div><span class="label">activity · 2024–2025</span><div class="line"></div></div>
+
+<section class="heatmap-section">
+  <div class="heatmap-header">
+    <div>
+      <div class="heatmap-title">340 contributions in the last year</div>
+      <div class="heatmap-sub">GitHub contribution graph</div>
+    </div>
+    <div class="heatmap-legend">
+      <span>less</span>
+      <div class="legend-cell" style="background:var(--bg3)"></div>
+      <div class="legend-cell h1"></div>
+      <div class="legend-cell h2"></div>
+      <div class="legend-cell h3"></div>
+      <div class="legend-cell h4"></div>
+      <div class="legend-cell h5"></div>
+      <span>more</span>
+    </div>
+  </div>
+  <div class="heatmap-grid" id="heatmap"></div>
+</section>
+
+<!-- TIMELINE -->
+<div class="section-div" id="contributions"><div class="line"></div><span class="label">contributions timeline</span><div class="line"></div></div>
+
+<section class="timeline-section">
+  <div class="timeline-filters">
+    <button class="filter-btn active" onclick="filterTimeline('all',this)">all</button>
+    <button class="filter-btn" onclick="filterTimeline('bugfix',this)">bug fix</button>
+    <button class="filter-btn" onclick="filterTimeline('feature',this)">feature</button>
+    <button class="filter-btn" onclick="filterTimeline('docs',this)">docs</button>
+    <button class="filter-btn" onclick="filterTimeline('perf',this)">performance</button>
+  </div>
+
+  <div class="timeline" id="timeline">
+
+    <!-- 2025 -->
+    <div class="tl-year-marker"><span class="tl-year">2025</span><div class="tl-year-line"></div></div>
+
+    <div class="tl-item" data-type="feature">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-green">linux foundation</span>
+              <span class="pr-type">feature · merged</span>
+            </div>
+            <div class="tl-title">Add rate-limiting middleware to LFX Mentorship API gateway</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ PR #2847</span>
+              <span class="tl-meta-item">◷ Mar 2025</span>
+              <span class="tl-meta-item">⊕ lfx-mentorship/api</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--green)">−62%</div>
+            <div class="impact-lbl">abuse requests</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">The API gateway had no throttling on unauthenticated endpoints. During high-traffic events like application deadlines, bot traffic would spike and degrade latency for real users. I implemented a Redis-backed token bucket rate limiter at the nginx layer. Reduced malicious request volume by 62% in the first week after deploy.</p>
+          <div class="tl-tags">
+            <span class="tech-tag">Go</span><span class="tech-tag">Redis</span><span class="tech-tag">nginx</span><span class="tech-tag">rate limiting</span>
+          </div>
+          <a href="#" class="tl-link">→ view pull request</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="bugfix">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-blue">apache</span>
+              <span class="pr-type">bug fix · merged</span>
+            </div>
+            <div class="tl-title">Fix memory leak in Apache Kafka consumer group rebalance handler</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ PR #1293</span>
+              <span class="tl-meta-item">◷ Jan 2025</span>
+              <span class="tl-meta-item">⊕ apache/kafka</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--blue)">3</div>
+            <div class="impact-lbl">★ approvals</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">Discovered a memory leak during consumer group rebalance when partition assignment callbacks were not being released after group membership changes. Reproduced with a 10-broker cluster under continuous churn. The fix involved properly dereferencing callback handles in the C consumer client. Took 3 iterations of review over 6 weeks.</p>
+          <div class="tl-tags">
+            <span class="tech-tag">C</span><span class="tech-tag">Java</span><span class="tech-tag">Kafka</span><span class="tech-tag">memory management</span>
+          </div>
+          <a href="#" class="tl-link">→ view pull request</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="docs">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-teal">cncf</span>
+              <span class="pr-type">docs · merged</span>
+            </div>
+            <div class="tl-title">Rewrite Kubernetes networking model guide for beginners</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ PR #4451</span>
+              <span class="tl-meta-item">◷ Feb 2025</span>
+              <span class="tl-meta-item">⊕ kubernetes/website</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--teal)">2.4k</div>
+            <div class="impact-lbl">monthly reads</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">The existing CNI docs assumed readers understood iptables and overlay networks. I rewrote the introduction section with layered explanations — starting from "two pods need to talk" and building up through network namespaces, veth pairs, and bridge devices. The new version is now linked in the Kubernetes Discord #beginner channel.</p>
+          <div class="tl-tags">
+            <span class="tech-tag">Kubernetes</span><span class="tech-tag">CNI</span><span class="tech-tag">Technical writing</span>
+          </div>
+          <a href="#" class="tl-link">→ view pull request</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="tl-year-marker"><span class="tl-year">2024</span><div class="tl-year-line"></div></div>
+
+    <div class="tl-item" data-type="perf">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-amber">python</span>
+              <span class="pr-type">performance · merged</span>
+            </div>
+            <div class="tl-title">Optimise SQLAlchemy query batching in bulk insert operations</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ PR #988</span>
+              <span class="tl-meta-item">◷ Nov 2024</span>
+              <span class="tl-meta-item">⊕ sqlalchemy/sqlalchemy</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--amber)">40%</div>
+            <div class="impact-lbl">faster inserts</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">Profiled bulk insert performance on a 500k row dataset. The ORM was issuing individual INSERT statements even with add_all(). Root cause was missing executemany() optimization in the dialect layer. Patched the psycopg2 dialect to use execute_values() — 40% throughput improvement on benchmarks. Core maintainer @zzzeek reviewed and merged.</p>
+          <div class="tl-tags">
+            <span class="tech-tag">Python</span><span class="tech-tag">SQLAlchemy</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">psycopg2</span>
+          </div>
+          <a href="#" class="tl-link">→ view pull request</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="feature">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-coral">mozilla</span>
+              <span class="pr-type">feature · merged</span>
+            </div>
+            <div class="tl-title">Add dark mode support to Firefox DevTools network panel</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ PR #3341</span>
+              <span class="tl-meta-item">◷ Aug 2024</span>
+              <span class="tl-meta-item">⊕ mozilla/gecko-dev</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--coral)">+1</div>
+            <div class="impact-lbl">shipped feature</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">Filed a bug for the network panel not respecting the system dark mode preference. After no movement for 3 months, I took it on myself. Required mapping 40+ hardcoded hex colors to CSS custom properties and updating 6 panel components. Tested across macOS, Windows, and Linux. Shipped in Firefox 128.</p>
+          <div class="tl-tags">
+            <span class="tech-tag">JavaScript</span><span class="tech-tag">CSS</span><span class="tech-tag">Firefox</span><span class="tech-tag">DevTools</span>
+          </div>
+          <a href="#" class="tl-link">→ view pull request</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="bugfix">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-green">linux kernel</span>
+              <span class="pr-type">bug fix · accepted</span>
+            </div>
+            <div class="tl-title">Fix off-by-one in TCP receive window calculation under high jitter</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ patch v3</span>
+              <span class="tl-meta-item">◷ Jun 2024</span>
+              <span class="tl-meta-item">⊕ torvalds/linux · net/ipv4</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--green)">∞</div>
+            <div class="impact-lbl">kernel users</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">Reproduced a TCP throughput regression under simulated 50ms jitter using tc netem. Bisected to a commit that changed the receive window scaling logic. The off-by-one caused rcv_wnd to undercount available buffer space, throttling sender unnecessarily. Sent a 3-patch series to netdev mailing list. Took 4 review rounds over 8 weeks to land.</p>
+          <div class="tl-tags">
+            <span class="tech-tag">C</span><span class="tech-tag">Linux kernel</span><span class="tech-tag">TCP/IP</span><span class="tech-tag">netdev</span>
+          </div>
+          <a href="#" class="tl-link">→ view patch on lore.kernel.org</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="docs">
+      <div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleCard(this)">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-org-row">
+              <span class="org-badge badge-blue">django</span>
+              <span class="pr-type">docs · merged</span>
+            </div>
+            <div class="tl-title">Add runnable examples to Django ORM annotation docs</div>
+            <div class="tl-meta">
+              <span class="tl-meta-item">⌥ PR #1782</span>
+              <span class="tl-meta-item">◷ Apr 2024</span>
+              <span class="tl-meta-item">⊕ django/django</span>
+            </div>
+          </div>
+          <div class="tl-impact">
+            <div class="impact-num" style="color:var(--blue)">4★</div>
+            <div class="impact-lbl">first contribution</div>
+          </div>
+        </div>
+        <div class="tl-expand">
+          <p class="tl-story">My first ever open source contribution. The ORM annotation documentation had no concrete examples for Count, Sum, and Avg combined with filtering. I added 6 runnable examples with setup code, explaining the difference between filter() before and after annotate(). The maintainer merged it in 2 days and said it was "exactly what was needed."</p>
+          <div class="tl-tags">
+            <span class="tech-tag">Python</span><span class="tech-tag">Django</span><span class="tech-tag">Documentation</span>
+          </div>
+          <a href="#" class="tl-link">→ view pull request</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="section-div" id="skills"><div class="line"></div><span class="label">technical skills</span><div class="line"></div></div>
+
+<section class="skills-section">
+  <div class="skills-grid" id="skills-grid">
+    <div class="skill-card" data-pct="88">
+      <div class="skill-name"><span style="color:var(--green)">■</span> Python</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+      <div class="skill-detail">Django · FastAPI · SQLAlchemy · asyncio</div>
+    </div>
+    <div class="skill-card" data-pct="80">
+      <div class="skill-name"><span style="color:var(--blue)">■</span> C / Linux</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+      <div class="skill-detail">Kernel patches · sockets · memory mgmt</div>
+    </div>
+    <div class="skill-card" data-pct="75">
+      <div class="skill-name"><span style="color:var(--amber)">■</span> Go</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+      <div class="skill-detail">REST APIs · gRPC · concurrency patterns</div>
+    </div>
+    <div class="skill-card" data-pct="70">
+      <div class="skill-name"><span style="color:var(--teal)">■</span> Databases</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+      <div class="skill-detail">PostgreSQL · Redis · MongoDB · query opt.</div>
+    </div>
+    <div class="skill-card" data-pct="72">
+      <div class="skill-name"><span style="color:var(--coral)">■</span> Networking</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+      <div class="skill-detail">TCP/IP · HTTP · DNS · Kubernetes CNI</div>
+    </div>
+    <div class="skill-card" data-pct="65">
+      <div class="skill-name"><span style="color:var(--green)">■</span> Cloud / DevOps</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+      <div class="skill-detail">Docker · K8s · GitHub Actions · AWS basics</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="section-div" id="contact"><div class="line"></div><span class="label">get in touch</span><div class="line"></div></div>
+
+<section class="contact-section">
+  <div class="contact-card">
+    <div>
+      <h2 class="contact-title">Let's build<br>something <span>real.</span></h2>
+      <p class="contact-sub" style="margin-top:12px">I'm actively looking for open source internships — GSoC, LFX, Outreachy, MLH Fellowship. If you're a mentor or org looking for a contributor who ships, let's talk.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:amresh@example.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        amresh@example.com
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+        github.com/amresh
+      </a>
+      <a href="https://linkedin.com/" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/amresh
+      </a>
+      <a href="#" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        download resume.pdf
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>amresh kumar &nbsp;·&nbsp; system/IT &nbsp;·&nbsp; dhanbad, jharkhand</p>
+  <p>built with html · <span class="version">v2025.05</span></p>
+</footer>
+
+<script>
+/* heatmap */
+(function(){
+  const grid = document.getElementById('heatmap');
+  const levels = [0,0,0,1,1,2,2,3,4,5];
+  for(let i=0;i<52*7;i++){
+    const cell = document.createElement('div');
+    cell.className='heatmap-cell';
+    const r = Math.random();
+    if(r>.72){const lvl=levels[Math.floor(Math.random()*levels.length)];if(lvl)cell.classList.add('h'+lvl);}
+    grid.appendChild(cell);
+  }
+})();
+
+/* scroll reveal */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.tl-item').forEach((el,i)=>{
+  el.style.transitionDelay = (i%4)*0.06+'s';
+  observer.observe(el);
+});
+
+/* skill bars */
+const skillObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const pct = e.target.dataset.pct;
+      e.target.querySelector('.skill-bar-fill').style.width = pct+'%';
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skill-card').forEach(c=>skillObs.observe(c));
+
+/* expand card */
+function toggleCard(card){
+  const wasOpen = card.classList.contains('expanded');
+  document.querySelectorAll('.tl-card.expanded').forEach(c=>c.classList.remove('expanded'));
+  if(!wasOpen) card.classList.add('expanded');
+}
+
+/* filter */
+function filterTimeline(type, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tl-item').forEach(item=>{
+    if(type==='all' || item.dataset.type===type){
+      item.style.display='block';
+    } else {
+      item.style.display='none';
+    }
+  });
+}
+</script>
+</body>
+</html>
